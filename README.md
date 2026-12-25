@@ -1,8 +1,10 @@
 # Minhas Notas 🗒️
 
-[![CI](https://github.com/Godoy94/notes-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/notes-app/actions/workflows/ci.yml)
+[![CI](https://github.com/Godoy94/web-notes-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/web-notes-app/actions/workflows/ci.yml)
 
 App de anotações no estilo "bloquinho": cria, edita, fixa, organiza com etiquetas e busca. Fiz o mesmo app **duas vezes**, uma em **Angular** e outra em **React**, com as mesmas funcionalidades e o mesmo visual.
+
+![Minhas Notas com notas fixadas, etiquetas e busca](docs/screenshot.png)
 
 ## O que dá para fazer
 
@@ -27,12 +29,12 @@ Sobre o markdown: escrevi um conversor pequeno em vez de usar biblioteca, porque
 
 | Pasta | Stack |
 | --- | --- |
-| [`angular/`](angular) | Angular 22 (standalone components, signals, `linkedSignal`, zoneless), Tailwind CSS 4, testes com Vitest |
+| [`angular/`](angular) | Angular 22 (standalone components, signals, `linkedSignal`, zoneless), Tailwind CSS 4, testes com Vitest, lint com oxlint |
 | [`react/`](react) | React 19, Vite, TypeScript, Tailwind CSS 4, testes com Vitest e React Testing Library, lint com oxlint |
 
 ## Como rodar
 
-Pré-requisito: [Node.js](https://nodejs.org/) 22.22+ ou 24 (o CI usa a versão 24).
+Pré-requisito: [Node.js](https://nodejs.org/) 22.22+ (o CI roda no Node 22).
 
 ### Angular
 
@@ -40,6 +42,7 @@ Pré-requisito: [Node.js](https://nodejs.org/) 22.22+ ou 24 (o CI usa a versão 
 cd angular
 npm install
 npm start          # abre em http://localhost:4200
+npm run lint       # roda o lint com oxlint
 npm test           # roda os testes uma vez
 npm run build      # gera a versão de produção em dist/angular/browser
 ```
@@ -58,7 +61,7 @@ npm run build      # gera a versão de produção em dist
 ## Estrutura
 
 ```
-notes-app/
+web-notes-app/
 ├── angular/src/app/
 │   ├── core/            # notes.ts (busca, etiquetas, validação), markdown.ts, storage.ts
 │   ├── notes-store.ts   # estado com signals + localStorage
